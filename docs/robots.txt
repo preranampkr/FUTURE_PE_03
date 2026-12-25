@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://preranampkr.github.io/FUTURE_PE_03/sitemap.xml

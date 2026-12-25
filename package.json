@@ -1,0 +1,7 @@
+{
+  "name": "future-pe-03",
+  "private": true,
+  "description": "SEO blog pack: build script for The Sweet Index",
+  "scripts": { "build": "node tools/build.js" },
+  "dependencies": { "js-yaml": "^4.1.0", "marked": "^12.0.0" }
+}

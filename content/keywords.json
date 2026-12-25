@@ -1,0 +1,57 @@
+{
+  "_note": "Output of Prompt 01 + 02. No search volumes: an LLM cannot see them. Priority is a judgement with a reason; verify with Google Keyword Planner, Google Search Console (after launch) and Google autocomplete / 'People also ask'.",
+  "pages": [
+    {"id": "pillar", "slug": "birthday-cake-manipal-udupi", "short": "Ordering a cake (pillar)"},
+    {"id": "bento", "slug": "bento-cake-guide", "short": "Bento cakes"},
+    {"id": "size", "slug": "cake-size-guide", "short": "Cake size guide"},
+    {"id": "hostel", "slug": "hostel-birthday-surprise-ideas", "short": "Hostel surprises"},
+    {"id": "cheese", "slug": "cheesecake-vs-cake", "short": "Cheesecake vs cake"},
+    {"id": "late", "slug": "late-night-desserts-manipal", "short": "Late-night & exams"}
+  ],
+  "keywords": [
+    {"k": "birthday cake in manipal", "page": "pillar", "role": "primary", "intent": "transactional", "funnel": "decide", "persona": "student", "priority": "High", "why": "The core money query; the town name signals someone ready to order."},
+    {"k": "cake shop in udupi", "page": "pillar", "role": "secondary", "intent": "local", "funnel": "decide", "persona": "family", "priority": "High", "why": "Families in Udupi search by place, not by cake type."},
+    {"k": "order cake online manipal", "page": "pillar", "role": "secondary", "intent": "transactional", "funnel": "decide", "persona": "parent", "priority": "High", "why": "Parents ordering from another city need the how-to, not a shop list."},
+    {"k": "custom cake manipal", "page": "pillar", "role": "secondary", "intent": "commercial", "funnel": "consider", "persona": "student", "priority": "Med", "why": "Shows design intent; answered by the 'what to tell the baker' section."},
+    {"k": "cake price in manipal", "page": "pillar", "role": "secondary", "intent": "commercial", "funnel": "consider", "persona": "student", "priority": "High", "why": "Students compare on price first; a dated price table answers it."},
+    {"k": "send cake to manipal hostel", "page": "pillar", "role": "secondary", "intent": "transactional", "funnel": "decide", "persona": "parent", "priority": "Med", "why": "A real situation with specific hostel logistics nobody explains."},
+    {"k": "anniversary cake udupi", "page": "pillar", "role": "secondary", "intent": "commercial", "funnel": "consider", "persona": "family", "priority": "Low", "why": "Smaller occasion, covered by one section of the pillar."},
+    {"k": "how far in advance to order a cake", "page": "pillar", "role": "question", "intent": "informational", "funnel": "consider", "persona": "family", "priority": "Med", "why": "Common question; good featured-snippet candidate."},
+
+    {"k": "bento cake manipal", "page": "bento", "role": "primary", "intent": "commercial", "funnel": "consider", "persona": "student", "priority": "High", "why": "Trend product with a local modifier and student budget fit."},
+    {"k": "what is a bento cake", "page": "bento", "role": "question", "intent": "informational", "funnel": "aware", "persona": "family", "priority": "Med", "why": "Many people have seen them on Instagram but don't know the name."},
+    {"k": "bento cake price", "page": "bento", "role": "secondary", "intent": "commercial", "funnel": "consider", "persona": "student", "priority": "Med", "why": "Price-checking before ordering."},
+    {"k": "small cake for 2 people", "page": "bento", "role": "secondary", "intent": "commercial", "funnel": "consider", "persona": "student", "priority": "Med", "why": "Same need, different words: people who don't know the word 'bento'."},
+    {"k": "lunchbox cake", "page": "bento", "role": "secondary", "intent": "informational", "funnel": "aware", "persona": "student", "priority": "Low", "why": "Alternative name used on social media."},
+
+    {"k": "how much cake for 10 people", "page": "size", "role": "primary", "intent": "informational", "funnel": "consider", "persona": "family", "priority": "High", "why": "Very common question with a clear answer; a calculator beats any text."},
+    {"k": "1 kg cake serves how many", "page": "size", "role": "secondary", "intent": "informational", "funnel": "consider", "persona": "family", "priority": "High", "why": "India orders by weight, so people ask in kg."},
+    {"k": "half kg cake for how many people", "page": "size", "role": "secondary", "intent": "informational", "funnel": "consider", "persona": "student", "priority": "Med", "why": "Same question at the student scale."},
+    {"k": "cake size chart", "page": "size", "role": "secondary", "intent": "informational", "funnel": "consider", "persona": "family", "priority": "Med", "why": "People want a scannable table to screenshot."},
+    {"k": "cake for 25 guests", "page": "size", "role": "secondary", "intent": "informational", "funnel": "consider", "persona": "family", "priority": "Low", "why": "Long-tail; answered by the calculator's combinations."},
+
+    {"k": "birthday surprise ideas for hostel friends", "page": "hostel", "role": "primary", "intent": "informational", "funnel": "aware", "persona": "student", "priority": "High", "why": "Huge student need; leads naturally to ordering a small cake."},
+    {"k": "midnight birthday surprise", "page": "hostel", "role": "secondary", "intent": "informational", "funnel": "aware", "persona": "student", "priority": "High", "why": "The classic hostel tradition, with real logistics (shops close, curfews)."},
+    {"k": "cheap birthday ideas for roommate", "page": "hostel", "role": "secondary", "intent": "informational", "funnel": "aware", "persona": "student", "priority": "Med", "why": "Budget framing; the planner tool answers it directly."},
+    {"k": "surprise for best friend in hostel", "page": "hostel", "role": "secondary", "intent": "informational", "funnel": "aware", "persona": "student", "priority": "Med", "why": "Same need with emotional wording."},
+    {"k": "birthday decoration ideas hostel room", "page": "hostel", "role": "secondary", "intent": "informational", "funnel": "aware", "persona": "student", "priority": "Low", "why": "Covered by one section; the decor list answers it."},
+
+    {"k": "cheesecake in udupi", "page": "cheese", "role": "primary", "intent": "commercial", "funnel": "consider", "persona": "family", "priority": "Med", "why": "Specific product + town; fewer pages compete for it."},
+    {"k": "cheesecake vs cake", "page": "cheese", "role": "secondary", "intent": "informational", "funnel": "consider", "persona": "student", "priority": "Med", "why": "A real decision people make for celebrations."},
+    {"k": "biscoff cheesecake manipal", "page": "cheese", "role": "secondary", "intent": "commercial", "funnel": "decide", "persona": "student", "priority": "Med", "why": "Trending flavour, searched by name."},
+    {"k": "baked vs no-bake cheesecake", "page": "cheese", "role": "question", "intent": "informational", "funnel": "aware", "persona": "family", "priority": "Low", "why": "Curiosity question; builds topical depth."},
+    {"k": "how long does cheesecake last in the fridge", "page": "cheese", "role": "question", "intent": "informational", "funnel": "decide", "persona": "student", "priority": "Med", "why": "Practical storage question, especially for hostel fridges."},
+
+    {"k": "late night dessert in manipal", "page": "late", "role": "primary", "intent": "local", "funnel": "decide", "persona": "student", "priority": "High", "why": "Students search this at night, ready to go now."},
+    {"k": "desserts open late manipal", "page": "late", "role": "secondary", "intent": "local", "funnel": "decide", "persona": "student", "priority": "High", "why": "Same intent, opening-hours framing."},
+    {"k": "dessert near mit manipal", "page": "late", "role": "secondary", "intent": "local", "funnel": "decide", "persona": "student", "priority": "Med", "why": "Campus landmark used as the location."},
+    {"k": "study snacks for exams", "page": "late", "role": "secondary", "intent": "informational", "funnel": "aware", "persona": "student", "priority": "Med", "why": "Broader query; brings exam-week readers into the cluster."},
+    {"k": "how to reward yourself while studying", "page": "late", "role": "question", "intent": "informational", "funnel": "aware", "persona": "student", "priority": "Low", "why": "Answered by the exam reward planner."}
+  ],
+  "parked": [
+    {"k": "eggless cake manipal", "why": "Can't answer truthfully until the café confirms eggless options. Write once confirmed."},
+    {"k": "cake delivery manipal", "why": "Delivery isn't confirmed. Writing it now would promise a service that may not exist."},
+    {"k": "photo cake udupi", "why": "Not confirmed on the menu."},
+    {"k": "best cake shop in manipal", "why": "'Best' content requires ranking other businesses, which our rules don't allow."}
+  ]
+}
