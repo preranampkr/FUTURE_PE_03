@@ -13,6 +13,7 @@ date: "2026-12-26"
 emoji: "🍱"
 color: "#d9f5e8"
 sprite: bento
+for_cafe: "Bento cakes are the café's cheapest cake. This page explains them to people who have only seen them on Instagram, so more students pick one for a birthday."
 quick: "A bento cake is a small cake (roughly palm-sized) packed in a lunchbox-style box, made for one or two people. In Manipal they cost about ₹350–₹450 on one local menu (Dec 2026). Pick one for a two-person celebration, a 'just because' gift or a cake-cutting photo. For five or more people, size up."
 faq:
   - q: "How many people does a bento cake serve?"

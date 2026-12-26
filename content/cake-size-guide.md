@@ -14,6 +14,7 @@ emoji: "⚖️"
 color: "#ffe9a8"
 sprite: wedding
 widget: cake-size
+for_cafe: "Families ask \"how much cake do I need?\" right before ordering. The calculator answers in seconds and recommends real sizes and prices from the café's menu."
 quick: "For 10 people, order about 1 kg of cake: that's roughly 100 g per person, a normal party slice. As a rule of thumb, 1 kg serves 8–12, 600 g serves 4–6, and a bento serves 1–2. If cake is the only food, add about 30%. If it comes after a big meal, you can order a little less."
 faq:
   - q: "How many people does a 1 kg cake serve?"

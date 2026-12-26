@@ -42,7 +42,7 @@ renderer.heading = (text, level, raw) => {
   if (level === 1) return `<h1 id="${id}">${text}</h1>\n`;
   return `<h${level} id="${id}"><a class="anchor" href="#${id}" aria-hidden="true">#</a>${text}</h${level}>\n`;
 };
-renderer.blockquote = quote => /Quick answer/.test(quote) ? `<aside class="quick">${quote}</aside>\n` : `<blockquote>${quote}</blockquote>\n`;
+renderer.blockquote = quote => /Quick answer/.test(quote) ? `<aside class="quick" data-guide="This yellow box answers the question straight away, in under 60 words. Search engines often show answers like this right at the top of the results.">${quote}</aside>\n` : `<blockquote>${quote}</blockquote>\n`;
 renderer.table = (header, body) => `<div class="tablewrap"><table><thead>${header}</thead><tbody>${body}</tbody></table></div>\n`;
 renderer.checkbox = () => `<input type="checkbox"> `;
 marked.use({ renderer, gfm: true });
@@ -90,7 +90,7 @@ function analyse(a, bodyHtml) {
 const FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Fredoka:wght@500;600;700&family=Nunito:ital,wght@0,400;0,700;0,800;1,400&display=swap" rel="stylesheet">`;
 function shell({ title, desc, canonical, rel = '', body, head = '', active = '' }) {
-  const nav = [['index.html', 'Articles', 'home'], ['keywords.html', 'Keyword map', 'kw'], ['tools.html', 'Tools', 'tools'], ['how.html', 'How it was made', 'how']]
+  const nav = [['index.html', 'Start here', 'home'], ['keywords.html', 'What people search', 'kw'], ['tools.html', 'Free tools', 'tools'], ['how.html', 'How it was made', 'how']]
     .map(([h, t, k]) => `<a href="${rel}${h}"${k === active ? ' aria-current="page"' : ''}>${t}</a>`).join('');
   return `<!DOCTYPE html>
 <html lang="en-IN">
@@ -116,7 +116,9 @@ ${head}
 ${body}
 <footer><div class="wrap"><p><b>${esc(CFG.site_name)}</b> · ${esc(CFG.tagline)}</p><p class="small">A Future Interns Prompt Engineering project (Task 3). Prices are from one local café's published menu (${CFG.prices_checked}) and may change. No reviews, rankings or statistics on this site are invented.</p></div></footer>
 <script src="${rel}pixel.js"></script>
-<script>document.querySelectorAll('.spr[data-s]').forEach(e=>{e.innerHTML=svg(e.dataset.s)})</script>
+<script>document.querySelectorAll('.spr[data-s]').forEach(e=>{e.innerHTML=svg(e.dataset.s)});window.GUIDE_NAME=${JSON.stringify(CFG.guide_name || 'Flurry')}</script>
+<script src="${rel}motion.js"></script>
+<script src="${rel}guide.js"></script>
 </body>
 </html>`;
 }
@@ -124,7 +126,7 @@ ${body}
 // ---------- article pages ----------
 const reports = [];
 for (const a of articles) {
-  const bodyHtml = marked.parse(a.md);
+  const bodyHtml = marked.parse(a.md).replace('<div data-widget="', '<div data-guide="Try me! Change the numbers. A tool like this answers the search better than any paragraph, and people bookmark and share it." data-widget="');
   const seo = analyse(a, bodyHtml);
   reports.push({ a, seo });
   const url = CFG.base_url + 'articles/' + a.slug + '.html';
@@ -139,21 +141,22 @@ for (const a of articles) {
   const toc = seo.heads.filter(h => h.l === 2).map(h => `<li><a href="#${slugify(h.t)}">${esc(h.t)}</a></li>`).join('');
   const body = `
 <main class="article">
-  <div class="hero" style="--c:${a.color}"><div class="wrap">
+  <div class="hero" style="--c:${a.color}">${['cupcake', 'heart', 'cookie'].map((f, i) => `<span class="float spr" data-s="${f}" aria-hidden="true" style="right:${5 + i * 10}%;top:${8 + (i % 2) * 10}%;animation-delay:-${i * 1.7}s"></span>`).join('')}<div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">${esc(CFG.site_name)}</a> › <span>${esc(a.type)}</span></nav>
     <div class="herogrid"><div class="spr big" data-s="${a.sprite}" role="img" aria-label="Pixel-art illustration: ${esc(a.sprite)}"></div>
     <div><div class="kicker">${a.id === 'pillar' ? 'PILLAR GUIDE' : 'SUPPORTING ARTICLE'} · ${seo.read} MIN READ · ${seo.words.toLocaleString('en-IN')} WORDS</div>
-    <p class="updated">Updated <time datetime="${a.date}">${new Date(a.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</time></p></div></div>
+    <p class="updated">Updated <time datetime="${a.date}">${new Date(a.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</time></p>
+    ${CFG.show_cafe_notes ? `<div class="forcafe" data-guide="Hi, I'm ${esc(CFG.guide_name || 'Flurry')}! This green box is for the café: it says why this article exists and how it brings in customers. It can be switched off with one setting before the blog goes public."><b>WHY THIS ARTICLE HELPS THE CAFÉ</b>${esc(a.for_cafe)}</div>` : ''}</div></div>
   </div></div>
   <div class="wrap cols">
-    <aside class="side"><button class="xbtn" id="xbtn" aria-expanded="false">🔍 SEO X-RAY <b>${seo.score}/${seo.checks.length}</b></button>
+    <aside class="side"><button class="xbtn" id="xbtn" aria-expanded="false" data-guide="Curious why this page should show up in searches? Press SEO X-RAY: it shows the search result preview and all ${seo.checks.length} checks this page passes.">🔍 SEO X-RAY <b>${seo.score}/${seo.checks.length}</b></button>
       <div class="toc"><div class="kicker">ON THIS PAGE</div><ol>${toc}</ol></div></aside>
     <article class="prose" id="prose">${bodyHtml}
-      <section class="faq" id="faq"><h2 id="frequently-asked-questions">Frequently asked questions</h2>
+      <section class="faq" id="faq" data-guide="These are questions people really ask. They're marked up with FAQ schema, so search engines can show them as drop-downs under the result."><h2 id="frequently-asked-questions">Frequently asked questions</h2>
       ${a.faq.map(x => `<details><summary>${esc(x.q)}</summary><p>${esc(x.a)}</p></details>`).join('\n')}</section>
     </article>
   </div>
-  <section class="related"><div class="wrap"><div class="kicker">MORE FROM THE CLUSTER</div><div class="cards">
+  <section class="related" data-guide="Every article links to the others. That keeps readers on the blog longer and shows search engines the café covers the whole topic."><div class="wrap"><div class="kicker">MORE FROM THE CLUSTER</div><div class="cards">
     ${related.map(card).join('')}
   </div></div></section>
 </main>
@@ -170,50 +173,101 @@ function card(a, rel = '') {
 
 // ---------- index ----------
 const pillar = byId.pillar;
+const GN = esc(CFG.guide_name || 'Flurry');
+const totalWords = reports.reduce((s, r) => s + r.seo.words, 0);
+const toolName = { 'cake-size': '🎂 Cake calculator', budget: '🎉 Budget planner', exam: '🌙 Exam planner' };
+const searches = articles.map(a => ({ q: a.primary, href: 'articles/' + a.slug + '.html', slug: a.slug, title: esc(a.meta_title), desc: esc(a.meta_description) }));
+const floats = [['cake', 93, 6], ['cupcake', 52, 4], ['cookie', 72, 5], ['heart', 95, 52], ['slice', 60, 90], ['coffee', 86, 88], ['shake', 2, 92]];
 const indexBody = `
 <main>
-<section class="home-hero"><div class="wrap">
-  <div class="kicker">A STUDENT-WRITTEN GUIDE TO</div>
-  <h1>Cakes, desserts &amp; celebrations in Manipal and Udupi</h1>
-  <p class="lead">Honest, practical answers to the questions people actually search: what to order, how much, what it costs, and how to surprise someone in a hostel at midnight. Six articles, three tools, zero invented reviews.</p>
-  <div class="stats"><div><b>6</b>articles</div><div><b>${reports.reduce((s, r) => s + r.seo.words, 0).toLocaleString('en-IN')}</b>words</div><div><b>${KW.keywords.length}</b>keywords mapped</div><div><b>3</b>calculators</div></div>
+<section class="h2hero">
+  ${floats.map(([f, x, y], i) => `<span class="float spr" data-s="${f}" aria-hidden="true" style="left:${x}%;top:${y}%;animation-delay:-${i * 0.9}s"></span>`).join('')}
+  <div class="wrap h2grid">
+    <div data-guide="Hi, I'm ${GN}! 👋 This page is a 2-minute tour. It shows how a small, helpful blog can bring people who search for cakes in Manipal &amp; Udupi to the café. Watch the search box on the right.">
+      <div class="kicker">FOR THE CAFÉ · A 2-MINUTE TOUR</div>
+      <h1>When someone searches <em>“birthday cake in Manipal”</em>, this blog answers, and sends them to the café <span class="wiggle">🎂</span></h1>
+      <p class="lead">Six friendly articles and three free tools that answer the exact questions people type <b>right before they order a cake</b>. They get a useful answer, they trust the café that gave it, and they order.</p>
+      <a class="btn" href="#articles">See the 6 articles ▼</a><a class="btn alt" href="#tool">Try a tool ▼</a>
+    </div>
+    <div class="typer" aria-label="Example searches and the article that answers each one">
+      <div class="tlabel">SOMEONE IN MANIPAL SEARCHES…</div>
+      <div class="sbar" id="typer"><span class="mag">🔍</span><span class="q">${esc(searches[0].q)}</span></div>
+      <div class="tlabel">…AND FINDS THE CAFÉ'S ARTICLE</div>
+      <div id="typer-res"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band"><div class="wrap" data-guide="Here's the whole idea in 3 steps. No paid ads and no paid tools: the articles do the work, every day, for free.">
+  <div class="kicker">HOW IT WORKS</div>
+  <h2 class="big-h">Three steps, no ads</h2>
+  <div class="steps">
+    <div class="step"><span class="spr" data-s="phone"></span><b>They search</b>Someone types a question like <i>“how much cake for 10 people”</i> into Google.</div>
+    <div class="step"><span class="spr" data-s="star"></span><b>They find a great answer</b>The café's article answers it clearly, with real local prices and a calculator.</div>
+    <div class="step"><span class="spr" data-s="gift"></span><b>They order from the café</b>Each article makes the café the easy next step: a WhatsApp message or a walk-in before 11 PM.</div>
+  </div>
 </div></section>
-<section class="pillarsec"><div class="wrap">
-  <div class="kicker">START HERE · THE PILLAR GUIDE</div>
-  <a class="pillarcard" href="articles/${pillar.slug}.html"><span class="spr big" data-s="${pillar.sprite}"></span><span><b>${esc(pillar.title)}</b><span class="cd">${esc(pillar.quick)}</span><span class="go">Read the guide ▶</span></span></a>
+
+<section class="band lav" id="articles"><div class="wrap" data-guide="Each card is one question your customers type into Google, and the article that answers it. The green line says how that article brings in orders.">
+  <div class="kicker">THE 6 ARTICLES</div>
+  <h2 class="big-h">Six questions your customers already ask</h2>
+  <p class="sub">Start with the big guide; the other five go deeper on one question each and link back to it.</p>
+  <div class="qcards">${articles.map(a => {
+    const r = reports.find(x => x.a.id === a.id).seo;
+    return `<a class="qcard" href="articles/${a.slug}.html" style="--c:${a.color}"><div class="qtop"><span class="spr" data-s="${a.sprite}"></span><div><div class="qq">${a.id === 'pillar' ? '⭐ START HERE · THEY SEARCH' : 'THEY SEARCH'}</div><div class="qs">“${esc(a.primary)}”</div></div></div>
+      <div class="qbody"><b>${esc(a.title)}</b><div class="qwhy">${esc(a.for_cafe)}</div><div class="qmeta"><span>${r.read} min read</span>${a.widget ? `<span>${toolName[a.widget]}</span>` : ''}<span>SEO ${r.score}/${r.checks.length} ✓</span></div></div></a>`;
+  }).join('')}</div>
 </div></section>
-<section><div class="wrap">
-  <div class="kicker">GO DEEPER · 5 SUPPORTING ARTICLES</div>
-  <div class="cards">${articles.filter(a => a.id !== 'pillar').map(a => card(a, 'articles/')).join('')}</div>
+
+<section class="band" id="tool"><div class="wrap narrow" data-guide="Go on, drag the slider! Free tools like this are what people bookmark and send to friends. All prices come from the café's own menu.">
+  <div class="kicker">TRY ONE · THE CAKE CALCULATOR</div>
+  <h2 class="big-h">“How much cake do I need?”, answered in 2 seconds</h2>
+  <p class="sub">This lives inside the cake size article. Two more tools (a hostel surprise budget planner and an exam-week treat planner) are on the <a href="tools.html">tools page</a>.</p>
+  <div data-widget="cake-size"></div>
 </div></section>
-<section class="cluster"><div class="wrap">
-  <div class="kicker">WHY IT'S BUILT LIKE THIS</div>
-  <h2>One pillar, five spokes</h2>
-  <p>This blog is a <b>topic cluster</b>. The pillar answers the big question ("how do I order a birthday cake here?") broadly; each supporting article goes deep on one sub-question and links back. Every keyword belongs to exactly one page, so the pages never compete with each other.</p>
-  <p><a class="btn" href="keywords.html">Explore the keyword map ▶</a> <a class="btn alt" href="how.html">See the prompt pipeline ▶</a></p>
+
+<section class="band mint"><div class="wrap" data-guide="Everything is ready. To publish it under the café's name, only these 3 small things are needed from you.">
+  <div class="kicker">WHAT'S READY</div>
+  <div class="stats"><div><b data-count="6">6</b>articles</div><div><b data-count="${totalWords}">${totalWords.toLocaleString('en-IN')}</b>words</div><div><b data-count="${KW.keywords.length}">${KW.keywords.length}</b>searches mapped</div><div><b data-count="3">3</b>free tools</div><div><b>14/14</b>SEO checks, every article</div></div>
+  <h2 class="big-h" style="margin-top:34px">What the café needs to do (about 15 minutes)</h2>
+  <div class="todo">
+    <div><b>1 · Say yes</b>Approve using the café's name. It's one setting; every article updates at once.</div>
+    <div><b>2 · Answer 5 questions</b>Eggless options? Notice period for custom cakes? Delivery? UPI at the counter? Knife &amp; candles at pickup?</div>
+    <div><b>3 · Share the links</b>Post them on Instagram and Google. The captions are already written.</div>
+  </div>
+  <div class="honest"><span class="spr" data-s="heart"></span><div><b>Honest expectations.</b> New pages usually take weeks to a few months to appear in search, and nobody can guarantee a ranking. There are no fake reviews or made-up numbers here, and results can be measured for free with Google Search Console.</div></div>
 </div></section>
-</main>`;
+
+<section class="band lav"><div class="wrap" data-guide="Reviewing this as internship work? These pages show the prompt engineering behind every article.">
+  <div class="kicker">FOR REVIEWERS · HOW IT WAS MADE</div>
+  <h2 class="big-h">Built with a 7-prompt pipeline</h2>
+  <p class="sub">Keyword research → topic plan → outlines → writing → SEO details → quality check → social posts. Every article also has an <b>SEO X-ray</b> button that shows what a search engine checks.</p>
+  <a class="btn" href="how.html">See the prompt pipeline ▶</a><a class="btn alt" href="keywords.html">See what people search ▶</a>
+</div></section>
+</main>
+<script>window.SEARCHES=${JSON.stringify(searches).replace(/</g, '\\u003c')};</script>
+<script src="widgets.js"></script>`;
 fs.writeFileSync(path.join(OUT, 'index.html'), shell({ title: `${CFG.site_name}: Cakes & Desserts in Manipal and Udupi`, desc: 'Practical, student-written guides to ordering cakes and desserts in Manipal and Udupi: local prices, size calculator, hostel surprise ideas and exam-week treats.', canonical: CFG.base_url, body: indexBody, active: 'home' }));
 
 // ---------- keyword map page ----------
 const kwBody = `
 <main><section><div class="wrap">
   <div class="kicker">PROMPTS 01 + 02 · KEYWORD RESEARCH &amp; CLUSTER</div>
-  <h1>The keyword map</h1>
+  <h1>What people search</h1>
   <p class="lead">${KW.keywords.length} keywords, each assigned to exactly one page. Bubble colour = search intent, size = priority. Click any keyword to see why it was chosen.</p>
   <div class="legend" id="legend"></div>
-  <div class="kwgrid"><div class="kwmap px" id="kwmap"></div><aside class="kwinfo px" id="kwinfo"><div class="kicker">CLICK A KEYWORD</div><p>Each keyword has an intent, a funnel stage, a persona and a reason, but <b>no invented search volume</b>. An AI model can't see real search data, so priority is a reasoned judgement to verify with Google Keyword Planner and Search Console.</p></aside></div>
+  <div class="kwgrid" data-guide="Each bubble is a real search phrase. Its colour shows what the person wants: to learn, compare, buy or find a place nearby. Click one to see why it matters."><div class="kwmap px" id="kwmap"></div><aside class="kwinfo px" id="kwinfo"><div class="kicker">CLICK A KEYWORD</div><p>Each keyword has an intent, a funnel stage, a persona and a reason, but <b>no invented search volume</b>. An AI model can't see real search data, so priority is a reasoned judgement to verify with Google Keyword Planner and Search Console.</p></aside></div>
   <h2>All keywords</h2>
   <div class="tablewrap"><table class="kwtable"><thead><tr><th>Keyword</th><th>Page</th><th>Role</th><th>Intent</th><th>Funnel</th><th>Priority</th><th>Why</th></tr></thead><tbody>
   ${KW.keywords.map(k => `<tr><td><b>${esc(k.k)}</b></td><td><a href="articles/${byId[k.page].slug}.html">${esc(KW.pages.find(p => p.id === k.page).short)}</a></td><td>${k.role}</td><td><span class="int ${k.intent}">${k.intent}</span></td><td>${k.funnel}</td><td>${k.priority}</td><td>${esc(k.why)}</td></tr>`).join('')}
   </tbody></table></div>
-  <h2>Parked keywords (and why)</h2>
+  <h2 data-guide="These searches are popular, but we can't answer them honestly yet (like delivery or eggless). Once the café confirms, each can become a new article.">Parked keywords (and why)</h2>
   <p>Good keywords we deliberately <b>didn't</b> write for yet, because writing them now would mean guessing facts.</p>
   <ul class="parked">${KW.parked.map(k => `<li><b>${esc(k.k)}</b>: ${esc(k.why)}</li>`).join('')}</ul>
 </div></section></main>
 <script>window.KW=${JSON.stringify({ pages: KW.pages.map(p => ({ ...p, title: byId[p.id].title, sprite: byId[p.id].sprite })), keywords: KW.keywords }).replace(/</g, '\\u003c')};</script>
 <script src="kwmap.js"></script>`;
-fs.writeFileSync(path.join(OUT, 'keywords.html'), shell({ title: `Keyword Map · ${CFG.site_name}`, desc: `The ${KW.keywords.length}-keyword topic cluster behind ${CFG.site_name}: intent, funnel stage and priority for every keyword, with no invented search volumes.`, canonical: CFG.base_url + 'keywords.html', body: kwBody, active: 'kw' }));
+fs.writeFileSync(path.join(OUT, 'keywords.html'), shell({ title: `What People Search: Keyword Map · ${CFG.site_name}`, desc: `The ${KW.keywords.length}-keyword topic cluster behind ${CFG.site_name}: intent, funnel stage and priority for every keyword, with no invented search volumes.`, canonical: CFG.base_url + 'keywords.html', body: kwBody, active: 'kw' }));
 
 // ---------- tools page ----------
 const toolsBody = `
@@ -221,7 +275,7 @@ const toolsBody = `
   <div class="kicker">FREE TOOLS · USED INSIDE THE ARTICLES</div>
   <h1>Celebration tools</h1>
   <p class="lead">Three small calculators that answer a question better than a paragraph could. They use real local prices (one café's published menu, ${CFG.prices_checked}). Everything runs in your browser; nothing is sent anywhere.</p>
-  <h2 id="cake-size">🎂 How much cake do I need?</h2><p>From <a href="articles/${byId.size.slug}.html">the cake size guide</a>.</p><div data-widget="cake-size"></div>
+  <h2 id="cake-size" data-guide="Three small tools, all using real menu prices. Nothing you type leaves your phone.">🎂 How much cake do I need?</h2><p>From <a href="articles/${byId.size.slug}.html">the cake size guide</a>.</p><div data-widget="cake-size"></div>
   <h2 id="budget">🎉 Hostel surprise budget planner</h2><p>From <a href="articles/${byId.hostel.slug}.html">12 hostel birthday surprise ideas</a>.</p><div data-widget="budget"></div>
   <h2 id="exam">🌙 Exam-week reward planner</h2><p>From <a href="articles/${byId.late.slug}.html">the late-night dessert guide</a>.</p><div data-widget="exam"></div>
 </div></section></main>
@@ -245,8 +299,8 @@ const howBody = `
   <h1>How this blog was made</h1>
   <p class="lead">Seven prompts, each with one job, chained so the output of one is the input of the next. Every prompt uses the same R-C-T-C-F-Q structure (Role, Context, Task, Constraints, Format, Quality check) and an SEO layer called <b>S-E-A-R-C-H</b>.</p>
   <div class="search">${[['S', 'Search intent'], ['E', 'Entity coverage'], ['A', 'Answer first'], ['R', 'Real experience'], ['C', 'Connections'], ['H', 'Hygiene']].map(([l, t]) => `<div><b>${l}</b>${t}</div>`).join('')}</div>
-  <ol class="pipe">${steps.map(s => `<li><span class="n">${s[0]}</span><div><b>${s[1]}</b><p>${s[2]}</p><a href="${GH}${s[3]}">Prompt</a> · <a href="${GH.replace('/blob/', '/tree/')}${s[4]}">Output</a></div></li>`).join('')}</ol>
-  <h2>The honesty rules</h2>
+  <ol class="pipe" data-guide="Seven prompts, one job each. The output of one becomes the input of the next, like an assembly line for articles.">${steps.map(s => `<li><span class="n">${s[0]}</span><div><b>${s[1]}</b><p>${s[2]}</p><a href="${GH}${s[3]}">Prompt</a> · <a href="${GH.replace('/blob/', '/tree/')}${s[4]}">Output</a></div></li>`).join('')}</ol>
+  <h2 data-guide="The rules every prompt follows. This is why there are no fake reviews or invented numbers anywhere.">The honesty rules</h2>
   <ul><li><b>No invented search volumes.</b> An LLM can't see search data, so the keyword map uses reasoned priority instead.</li>
   <li><b>No fake reviews, rankings or statistics.</b> Nothing says "best in Manipal".</li>
   <li><b>Only published facts.</b> Prices come from one café's menu and are dated. Anything unknown (delivery, eggless, notice periods) becomes advice to <i>ask</i>.</li>

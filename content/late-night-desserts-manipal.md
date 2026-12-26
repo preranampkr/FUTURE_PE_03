@@ -14,6 +14,7 @@ emoji: "🌙"
 color: "#d6e4ff"
 sprite: moon
 widget: exam
+for_cafe: "Exam weeks bring late-night cravings. This page tells students the café is open till 11 PM and turns small ₹25–₹150 treats into a study-break habit."
 quick: "Most dessert cafés in Manipal close before midnight; one near the MIT campus we checked is open 10 AM–11 PM daily. For exam week, plan small treats (a ₹25 tea or ₹35 cake pop) after study blocks and a bigger one (a ₹150 brownie or cheesecake) after each paper, and stop sugar and caffeine a few hours before you sleep."
 faq:
   - q: "Which dessert places are open late in Manipal?"

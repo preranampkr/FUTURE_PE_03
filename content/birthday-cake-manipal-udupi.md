@@ -13,6 +13,7 @@ date: "2026-12-26"
 emoji: "🎂"
 color: "#ffd9e6"
 sprite: cake
+for_cafe: "The big one. People who are about to order a cake search this. It walks them through sizes, prices and ordering, and makes messaging the café on WhatsApp the obvious next step."
 quick: "In Manipal and Udupi you can get a birthday cake from about ₹350 (a bento cake for 1–2 people) to ₹1,200–₹1,400 (a 1 kg cake for around 10). Pick the size by guest count, the flavour by the person, message the order on WhatsApp with a clear template, and pick it up before closing time."
 faq:
   - q: "How much does a birthday cake cost in Manipal?"

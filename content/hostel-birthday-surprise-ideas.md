@@ -14,6 +14,7 @@ emoji: "🎉"
 color: "#e6dcfa"
 sprite: gift
 widget: budget
+for_cafe: "Students plan midnight surprises every week. Every idea here has a small cake at its centre, and the plan reminds them to pick it up before closing."
 quick: "The best hostel birthday surprises are cheap, personal and planned around real limits: shops closing, curfews and tiny rooms. Pick up a small cake before closing (around 11 PM at one local café), hide it in a friend's room or a pantry fridge, gather the floor at 11:58 and do the reveal at midnight. A bento cake, a few cake pops and a handmade sign come in well under ₹1,000."
 faq:
   - q: "How do I do a midnight birthday surprise if shops close early?"

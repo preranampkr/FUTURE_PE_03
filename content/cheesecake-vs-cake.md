@@ -13,6 +13,7 @@ date: "2026-12-26"
 emoji: "🍰"
 color: "#fff1c9"
 sprite: slice
+for_cafe: "Helps people choose between the café's cakes and its 11 cheesecakes, and sells the cheesecake bento as a \"not-a-cake\" birthday cake."
 quick: "Choose a regular cake when you need to feed a crowd, want a big decorated centrepiece, or the guests are kids. Choose a cheesecake when the group is small, the person 'doesn't like cake', or you want something rich that a little goes a long way. Cheesecake needs a fridge. On one local menu, cheesecake slices cost ₹140–₹165 and cheesecake bentos ₹400–₹450 (Dec 2026)."
 faq:
   - q: "Is cheesecake a cake?"

@@ -26,7 +26,8 @@
       for (let a = 0; a <= 12; a++) for (let b = 0; b <= 3; b++) for (let c = 0; c <= 2; c++) {
         const g = a * 1000 + b * 600 + c * 200; if (g < need || a + b + c === 0) continue;
         const lo = a * 1200 + b * 650 + c * 350, n = a + b + c;
-        if (!best || lo < best.lo || (lo === best.lo && n < best.n)) best = { a: [a, b, c], g, lo, hi: a * 1400 + b * 800 + c * 450, n };
+        const score = lo + n * 200; // each extra box = more to carry and store, so only split when it really saves money
+        if (!best || score < best.score) best = { a: [a, b, c], g, lo, hi: a * 1400 + b * 800 + c * 450, n, score };
       }
       const parts = best.a.map((n, i) => n ? `${n} × ${SIZES[i].k}` : '').filter(Boolean);
       out.innerHTML = `<div class="kicker">YOU NEED ABOUT ${(need / 1000).toFixed(2).replace(/\.?0+$/, '')} KG</div>
