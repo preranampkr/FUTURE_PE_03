@@ -1,4 +1,4 @@
-// Movement: scroll reveals, counting numbers, typing search bar, reading progress with a running Flurry.
+// Movement: scroll reveals, counting numbers, typing search bar, reading progress with a running mascot.
 (function () {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -43,7 +43,7 @@
     loop();
   }
 
-  // 4. reading progress (articles): a little Flurry runs along the top
+  // 4. reading progress (articles): a little mascot runs along the top
   const prose = document.getElementById('prose');
   if (prose && window.svg) {
     const bar = document.createElement('div'); bar.className = 'readbar';

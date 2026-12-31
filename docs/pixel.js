@@ -1,4 +1,4 @@
-/* Flurry's pixel sprite engine (shared with FUTURE_PE_01) */
+/* Pixel sprite engine (shared with FUTURE_PE_01) */
 const PAL = {k:'#2e1d3a',w:'#ffffff',c:'#fff6ea',p:'#ff9cc2',r:'#e0477f',b:'#8b5a3c',d:'#5c3a28',
   y:'#ffe066',o:'#ff9f43',m:'#7ee0b5',s:'#bfe6ff',g:'#b9a9c9',l:'#d9a066',v:'#b57edc',n:'#8fd16a',u:'#5b3a6e'};
 

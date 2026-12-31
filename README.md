@@ -2,7 +2,7 @@
 
 **Future Interns · Prompt Engineering · Task 3**
 
-A complete SEO content system for a real dessert café in Manipal & Udupi (India): **keyword research → topic cluster → 6 long-form articles (8,400+ words) → on-page SEO → QA → social repurposing**, all produced with a reusable **7-prompt pipeline** and published as a working blog with **3 interactive tools** and a live **SEO X-ray** on every article.
+A complete SEO content system for a real dessert café in Manipal & Udupi (India): **keyword research → topic cluster → 6 long-form articles (8,700+ words) → on-page SEO → QA → social repurposing**, all produced with a reusable **7-prompt pipeline** and published as a working blog with **3 interactive tools** and a live **SEO X-ray** on every article.
 
 ### ▶ [Read the blog](https://preranampkr.github.io/FUTURE_PE_03/) · [Keyword map](https://preranampkr.github.io/FUTURE_PE_03/keywords.html) · [Tools](https://preranampkr.github.io/FUTURE_PE_03/tools.html) · [How it was made](https://preranampkr.github.io/FUTURE_PE_03/how.html)
 
@@ -32,18 +32,18 @@ Every prompt uses **R-C-T-C-F-Q** (Role, Context, Task, Constraints, Format, Qua
 | Article | Primary keyword | Intent | Words | Tool | SEO checks |
 |---|---|---|---|---|---|
 | ⭐ [How to Order a Birthday Cake in Manipal & Udupi](https://preranampkr.github.io/FUTURE_PE_03/articles/birthday-cake-manipal-udupi.html) (pillar) | birthday cake in manipal | transactional | 2,463 | order template | 14/14 |
-| [What Is a Bento Cake?](https://preranampkr.github.io/FUTURE_PE_03/articles/bento-cake-guide.html) | bento cake manipal | commercial | 1,264 | | 14/14 |
-| [How Much Cake for 10 People?](https://preranampkr.github.io/FUTURE_PE_03/articles/cake-size-guide.html) | how much cake for 10 people | informational | 1,196 | 🎂 size calculator | 14/14 |
-| [12 Birthday Surprise Ideas for Hostel Friends](https://preranampkr.github.io/FUTURE_PE_03/articles/hostel-birthday-surprise-ideas.html) | birthday surprise ideas for hostel friends | informational | 1,283 | 🎉 budget planner | 14/14 |
-| [Cheesecake vs Regular Cake](https://preranampkr.github.io/FUTURE_PE_03/articles/cheesecake-vs-cake.html) | cheesecake in udupi | commercial | 1,141 | | 14/14 |
-| [Late-Night Desserts in Manipal](https://preranampkr.github.io/FUTURE_PE_03/articles/late-night-desserts-manipal.html) | late night dessert in manipal | local | 1,131 | 🌙 exam reward planner | 14/14 |
+| [What Is a Bento Cake?](https://preranampkr.github.io/FUTURE_PE_03/articles/bento-cake-guide.html) | bento cake manipal | commercial | 1,241 | | 14/14 |
+| [How Much Cake for 10 People?](https://preranampkr.github.io/FUTURE_PE_03/articles/cake-size-guide.html) | how much cake for 10 people | informational | 1,185 | 🎂 size calculator | 14/14 |
+| [12 Birthday Surprise Ideas for Hostel Friends](https://preranampkr.github.io/FUTURE_PE_03/articles/hostel-birthday-surprise-ideas.html) | birthday surprise ideas for hostel friends | informational | 1,260 | 🎉 budget planner | 14/14 |
+| [Cheesecake vs Regular Cake](https://preranampkr.github.io/FUTURE_PE_03/articles/cheesecake-vs-cake.html) | cheesecake in udupi | commercial | 1,323 | | 14/14 |
+| [Late-Night Desserts in Manipal](https://preranampkr.github.io/FUTURE_PE_03/articles/late-night-desserts-manipal.html) | late night dessert in manipal | local | 1,310 | 🌙 exam reward planner | 14/14 |
 
 Every article has a quick-answer box, question-style headings, real dated prices, an FAQ, internal links to the pillar and its siblings, and **Article + FAQPage + BreadcrumbList** schema. The site also ships a `sitemap.xml`, `robots.txt`, canonical URLs and Open Graph tags.
 
 ## 4. What makes it different
-- ☁️ **Flurry, a live guide.** The café's pixel mascot sits in the corner of every page, hops and blinks, and explains each section as you scroll ("this yellow box answers the question straight away…"). On phones it waits for a tap. Its name is one setting in `site.config.json`.
+- ☁️ **Whisky, a live guide.** A pixel cream-cloud mascot sits quietly in the corner of every page. Tap it and it explains the part of the page you're on ("this yellow box answers the question straight away…"). On phones it waits for a tap. Its name is one setting in `site.config.json`.
 - 🧭 **A 2-minute tour for the café owner.** The home page explains the whole idea in plain words: a live search box types real searches and shows which article answers each one, then *how it works in 3 steps*, the 6 articles as "questions your customers already ask", a working calculator, and exactly what the café needs to do. Each article also has a green **"why this helps the café"** note (can be switched off before going public).
-- ✨ **Movement:** floating pixel desserts, sections that slide in as you scroll, counting numbers, and a reading bar that a tiny Flurry runs along. All of it is turned off for anyone whose device asks for reduced motion.
+- ✨ **Gentle movement:** sections that slide in as you scroll, counting numbers, and a reading bar that a tiny Whisky runs along. All of it is turned off for anyone whose device asks for reduced motion.
 - 🔍 **SEO X-ray on every article.** One click shows the search-result preview, title and description length meters, keyword use and density, all 14 checks, the heading outline, internal links and schema, and highlights keywords and links inside the text. It turns the SEO work into something you can *see*.
 - 🗺 **Interactive keyword map.** The topic cluster as a clickable diagram: every keyword's intent, funnel stage, persona and the reason it was chosen. [Open it](https://preranampkr.github.io/FUTURE_PE_03/keywords.html)
 - 🧮 **Tools that answer the search better than text:** a cake size calculator that finds the cheapest combination of real sizes, a hostel surprise budget planner, and an exam-week reward planner that works around your exam days and bedtime.

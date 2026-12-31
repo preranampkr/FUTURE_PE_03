@@ -17,7 +17,7 @@ for_cafe: "Helps people choose between the café's cakes and its 11 cheesecakes,
 quick: "Choose a regular cake when you need to feed a crowd, want a big decorated centrepiece, or the guests are kids. Choose a cheesecake when the group is small, the person 'doesn't like cake', or you want something rich that a little goes a long way. Cheesecake needs a fridge. On one local menu, cheesecake slices cost ₹140–₹165 and cheesecake bentos ₹400–₹450 (Dec 2026)."
 faq:
   - q: "Is cheesecake a cake?"
-    a: "Technically it's closer to a custard or tart than a sponge cake: a creamy cheese filling on a biscuit base. That's exactly why people who don't enjoy spongy cakes often love it. For celebrations, it works perfectly well as a birthday cake."
+    a: "Technically it's closer to a custard or tart than a sponge cake: a creamy cheese filling on a biscuit base. That's exactly why people who don't enjoy spongy cakes often love it. For celebrations, it works well as a birthday cake."
   - q: "How long does cheesecake last in the fridge?"
     a: "Usually about 3 to 5 days in a covered container in the fridge, and best within 2–3 days. It shouldn't sit out at room temperature for more than about two hours, less on a hot, humid day. If a bakery gives storage advice, follow theirs."
   - q: "What is the difference between baked and no-bake cheesecake?"
@@ -30,7 +30,7 @@ faq:
 
 There are two kinds of people at every birthday: the ones who go straight for the frosting, and the ones who quietly say "I don't really like cake" and then eat three slices of cheesecake.
 
-If you're deciding between a **cheesecake in Udupi** or Manipal and a regular sponge cake, here's an honest comparison: taste, price, how many people each feeds, how long it lasts in a hostel fridge, and which flavours to pick.
+If you're choosing between a **cheesecake in Udupi** or Manipal and a regular sponge cake, this page compares the two on taste, price, how many people each feeds, how long it lasts in a hostel fridge, and which flavours to pick.
 
 > **Quick answer:** {{quick}}
 
@@ -71,9 +71,9 @@ Best flavours for a crowd: chocolate fudge, chocolate truffle, red velvet. Need 
 
 You'll see both, and they're very different desserts.
 
-**Baked cheesecake** (like New York style) is made with cream cheese and eggs and baked slowly. It's dense, firm, slightly tangy, and holds its shape well for cutting. Great for a classic slice.
+**Baked cheesecake** (like New York style) is made with cream cheese and eggs and baked slowly. It's dense, firm and slightly tangy, and it holds its shape when you cut it.
 
-**No-bake cheesecake** is set in the fridge rather than baked, often with whipped cream or gelatine. It's lighter, softer and mousse-like. It's great for fruity or cookie flavours, but it gets soft faster out of the fridge.
+**No-bake cheesecake** is set in the fridge rather than baked, often with whipped cream or gelatine. It's lighter, softer and closer to a mousse. It suits fruit and cookie flavours, but it goes soft faster once it's out of the fridge.
 
 **Why it matters for ordering:** baked cheesecakes usually contain eggs; no-bake ones may contain gelatine. If either matters to the person, ask the bakery what's in theirs before ordering.
 
@@ -102,6 +102,25 @@ This is the most practical question, especially with hostel fridges.
 Regular cream cakes are similar: 2–3 days in the fridge for the best taste.
 
 **Serving tip:** take cheesecake out 10–15 minutes before serving, and cut with a knife dipped in hot water and wiped between slices for clean edges.
+
+## Can a cheesecake be the birthday cake?
+
+Yes, and it often works better than people expect. The birthday moment needs three things: something to put a candle in, something to write a name on, and something everyone wants a bite of. A cheesecake does all three. What it can't do well is tall, colourful decoration, so don't ask for a three-tier unicorn in cream cheese.
+
+Two things make it go smoothly:
+
+- **Ask for the message on a topper or a chocolate plaque.** Writing straight onto a soft cheesecake top can smudge.
+- **Keep the candle short.** Long candles drip wax into a soft filling. One small candle, lit just before the song, is enough.
+
+## Ordering a cheesecake: what to tell the bakery
+
+A short, clear message saves a back-and-forth. Send:
+
+1. **Flavour and size:** "Biscoff cheesecake, bento" or "1 kg New York baked".
+2. **Date and pickup time.** Cheesecakes need time to set, so order a day ahead if you can.
+3. **Eggs or gelatine:** say if either is a problem, and ask what they use.
+4. **The message**, spelled out exactly, and whether you want it on a topper.
+5. **How far it's going.** If it's a long auto ride, ask for it well chilled and boxed flat.
 
 ## How much cheesecake per person?
 

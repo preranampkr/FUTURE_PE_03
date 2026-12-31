@@ -31,7 +31,7 @@ faq:
 
 It's 9:40 PM. You've read the same page of notes four times. Your roommate has just announced, to no one, "I need something sweet or I will die." This is exam week in Manipal, and you're not the only one.
 
-This guide is for that moment: where to find a **late night dessert in Manipal**, what to get for under ₹150, how to use treats as rewards that help you study instead of wrecking your sleep, and a planner that builds your whole exam-week reward schedule.
+This guide is for that moment. It covers where to find a **late night dessert in Manipal**, what to get for under ₹150, how to use treats as rewards that help you study instead of wrecking your sleep, and a planner that builds your whole exam-week reward schedule.
 
 > **Quick answer:** {{quick}}
 
@@ -62,9 +62,9 @@ Here's what a late study break can cost, using one local café's menu near campu
 | Sizzling brownie | ₹150 | "I survived a paper" |
 | Thickshake | from ₹130 | The post-exam celebration |
 
-Drinks at that café are **in-store only**, which is actually good: it forces you to take a real break instead of drinking a shake over your notes.
+Drinks at that café are **in-store only**, which helps: it makes you take a real break instead of drinking a shake over your notes.
 
-## How to use desserts as study rewards (that actually work)
+## How to use desserts as study rewards
 
 Treats can help you study if they're **planned rewards**, not constant grazing. Here's a system.
 
@@ -82,6 +82,29 @@ The night before an exam is for sleep. The evening *after* an exam is for the Si
 
 ### 5. Watch the timing
 Big amounts of sugar or caffeine close to bedtime can make it harder to fall asleep, and sleep is when your brain stores what you studied. Have your treat in the early evening and stop caffeine a few hours before bed.
+
+## One study night, planned
+
+Here's what a planned evening can look like for a 9 AM paper the next morning. Swap the times for your own.
+
+| Time | What happens |
+|---|---|
+| 6:30 PM | Dinner, then back to the desk. Phone in another room. |
+| 7:00–8:40 PM | Two 50-minute blocks with a 5-minute stretch between them |
+| 8:40 PM | The walk: a ₹25 tea with a friend, 20 minutes there and back |
+| 9:00–10:30 PM | Two more blocks: past papers, not new chapters |
+| 10:30 PM | Stop. Quick revision of your one-page summary |
+| 11:15 PM | Lights out. No shake, no coffee, no "one last topic". |
+
+The tea break sits in the middle of the evening on purpose: it's early enough not to affect sleep, and it gives the second half of the night something to start from.
+
+## Stuck after 11 PM?
+
+If the cafés have closed and you still want something:
+
+- **Plan for it at 10 PM.** Buy a cupcake or a cake pop on your evening walk and keep it for later.
+- **Keep a "late shelf"** in your room: biscuits, a banana, peanut butter. Boring, but it's there at 1 AM.
+- **Ask yourself if it's hunger or tiredness.** At midnight it's usually tiredness, and the fix is sleep.
 
 ## Build your exam-week reward plan
 

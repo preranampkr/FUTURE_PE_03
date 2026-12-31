@@ -302,3 +302,18 @@ body.xr .prose h2::after,body.xr .prose h3::after{content:attr(data-tag);font-fa
 .gbubble{max-width:300px}
 @media(max-width:700px){.h2hero .float{display:none}}
 .guide.news .gbody::after{content:"💬";animation:ghop .6s ease 3,gbob 1.6s ease-in-out 1.8s infinite}
+
+/* calm pass: less motion, clearer reading */
+.gsprite{animation:none}
+.gshadow{animation:none}
+.guide.quiet .gbody::after{content:"";width:14px;height:14px;right:4px;top:4px;background:var(--berry);border:3px solid #fff;border-radius:50%;font-size:0;animation:none}
+.guide.news .gbody::after{animation:none}
+.guide.quiet:not(.min) .gbody{opacity:.92}
+.wiggle{animation:none}
+.float{animation:flo 14s ease-in-out infinite;opacity:.55}
+.gspot{animation:gspot 1.6s ease-out 1}
+.gbubble{animation:gpop .2s ease-out}
+.px,.widget,.quick,.step,.qcard,.typer{box-shadow:0 0 0 3px var(--ink),4px 4px 0 3px var(--ink)}
+.prose{font-size:18px;line-height:1.75}
+.guide.tip:not(.min) .gbody::before{content:"Tap me for a tour";position:absolute;left:78px;bottom:26px;white-space:nowrap;background:var(--ink);color:#fff;font:800 13px/1 Nunito;padding:7px 10px;border-radius:4px}
+@media(max-width:700px){.guide.tip:not(.min) .gbody::before{left:58px;bottom:16px}}

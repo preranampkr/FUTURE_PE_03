@@ -154,7 +154,7 @@ For the reveal itself, see our [12 hostel birthday surprise ideas under ₹1,000
 
 ## Picking up your cake (and surviving the Manipal monsoon)
 
-You've ordered the perfect cake. Now you have to get it from the counter to the celebration, possibly in the rain, possibly in an auto.
+You've ordered the cake. Now you have to get it from the counter to the celebration, possibly in the rain, possibly in an auto.
 
 - **Keep the box flat.** Always. Hold it from underneath, not by the top.
 - **Carry it on your lap in an auto or cab,** not on the seat. Bumpy roads and sudden brakes are the biggest cake killers.

@@ -1,13 +1,15 @@
-// Flurry, the live guide: a pixel cloud in the corner that explains each part of the page as you scroll.
+// Whisky, the live guide: a pixel cloud in the corner that explains each part of the page as you scroll.
 // Tips come from data-guide="..." attributes on page sections, in page order.
 (function () {
   if (typeof S === 'undefined' || !S.flurry) return;
-  const NAME = window.GUIDE_NAME || 'Flurry';
+  const NAME = window.GUIDE_NAME || 'Whisky';
   // extra frames: blink and a happy face
   S.flurry_blink = S.flurry.map((r, i) => i === 7 ? 'kcccccccccccccck' : r);
   S.flurry_happy = S.flurry.map((r, i) => i === 8 ? 'kccckckcckckccck' : r); // ^ ^ eyes
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const small = matchMedia('(max-width: 700px)').matches; // phones: Flurry only talks when tapped
+  // Calm mode: the guide never pops up by itself while you read. It shows
+  // a "Tap me for a tour" tag on the home page until the first tap, then waits; a small speech mark tells you it has a tip for this part.
+  const home = !!document.querySelector('.h2hero');
 
   const box = document.createElement('div');
   box.className = 'guide';
@@ -19,6 +21,7 @@
     </div>
     <button type="button" class="gbody" aria-label="Talk to ${NAME}"><span class="gsprite">${svg('flurry')}</span><span class="gshadow"></span></button>`;
   document.body.appendChild(box);
+  if (home && !localStorage.getItem('guide-tapped')) box.classList.add('tip');
   const sprite = box.querySelector('.gsprite'), text = box.querySelector('.gtext'), count = box.querySelector('.gcount');
 
   const spots = [...document.querySelectorAll('[data-guide]')];
@@ -36,12 +39,13 @@
     cur = i;
     const msg = spots[i].dataset.guide;
     count.textContent = `${i + 1}/${spots.length}`;
-    box.classList.remove('hop'); void box.offsetWidth; box.classList.add('hop');
+    if (fromUser) { box.classList.remove('hop'); void box.offsetWidth; box.classList.add('hop'); }
     face('flurry_happy'); setTimeout(() => face('flurry'), 700);
     document.querySelectorAll('.gspot').forEach(e => e.classList.remove('gspot'));
-    spots[i].classList.add('gspot');
+    if (fromUser) spots[i].classList.add('gspot');
     clearInterval(typing);
-    if (small && !fromUser) { box.classList.add('quiet', 'news'); return; }
+    if (!fromUser) { box.classList.add('quiet', 'news'); return; }
+    box.classList.remove('tip'); localStorage.setItem('guide-tapped', '1');
     box.classList.remove('quiet', 'news');
     if (reduce) { text.textContent = msg; quietSoon(9000); }
     else { let n = 0; text.textContent = ''; typing = setInterval(() => { n += 2; text.textContent = msg.slice(0, n); if (n >= msg.length) { clearInterval(typing); quietSoon(fromUser || i === 0 ? 9000 : 6500); } }, 18); }
@@ -67,6 +71,6 @@
   };
 
   // idle life: blink every few seconds
-  if (!reduce) setInterval(() => { face('flurry_blink'); setTimeout(() => face('flurry'), 160); }, 3800);
+  if (!reduce) setInterval(() => { face('flurry_blink'); setTimeout(() => face('flurry'), 160); }, 6000);
   say(0);
 })();

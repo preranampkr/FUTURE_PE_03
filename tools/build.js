@@ -48,7 +48,7 @@ renderer.checkbox = () => `<input type="checkbox"> `;
 marked.use({ renderer, gfm: true });
 
 // ---------- SEO analysis ----------
-const text = html => html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&[a-z#0-9]+;/g, ' ').replace(/\s+/g, ' ').trim();
+const text = html => html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&#x27;|&rsquo;|&apos;/g, "'").replace(/&quot;|&ldquo;|&rdquo;/g, '"').replace(/&[a-z#0-9]+;/g, ' ').replace(/\s+/g, ' ').trim();
 // Natural-language match: 'bento cake manipal' also matches 'bento cake in Manipal'.
 const kwRe = k => new RegExp(k.toLowerCase().split(' ').map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('[\\s-]+(?:(?:in|for|near|at|of)\\s+)?'), 'g');
 const count = (hay, needle) => (hay.toLowerCase().match(kwRe(needle)) || []).length;
@@ -116,7 +116,7 @@ ${head}
 ${body}
 <footer><div class="wrap"><p><b>${esc(CFG.site_name)}</b> · ${esc(CFG.tagline)}</p><p class="small">A Future Interns Prompt Engineering project (Task 3). Prices are from one local café's published menu (${CFG.prices_checked}) and may change. No reviews, rankings or statistics on this site are invented.</p></div></footer>
 <script src="${rel}pixel.js"></script>
-<script>document.querySelectorAll('.spr[data-s]').forEach(e=>{e.innerHTML=svg(e.dataset.s)});window.GUIDE_NAME=${JSON.stringify(CFG.guide_name || 'Flurry')}</script>
+<script>document.querySelectorAll('.spr[data-s]').forEach(e=>{e.innerHTML=svg(e.dataset.s)});window.GUIDE_NAME=${JSON.stringify(CFG.guide_name || 'Whisky')}</script>
 <script src="${rel}motion.js"></script>
 <script src="${rel}guide.js"></script>
 </body>
@@ -141,12 +141,12 @@ for (const a of articles) {
   const toc = seo.heads.filter(h => h.l === 2).map(h => `<li><a href="#${slugify(h.t)}">${esc(h.t)}</a></li>`).join('');
   const body = `
 <main class="article">
-  <div class="hero" style="--c:${a.color}">${['cupcake', 'heart', 'cookie'].map((f, i) => `<span class="float spr" data-s="${f}" aria-hidden="true" style="right:${5 + i * 10}%;top:${8 + (i % 2) * 10}%;animation-delay:-${i * 1.7}s"></span>`).join('')}<div class="wrap">
+  <div class="hero" style="--c:${a.color}"><div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">${esc(CFG.site_name)}</a> › <span>${esc(a.type)}</span></nav>
     <div class="herogrid"><div class="spr big" data-s="${a.sprite}" role="img" aria-label="Pixel-art illustration: ${esc(a.sprite)}"></div>
     <div><div class="kicker">${a.id === 'pillar' ? 'PILLAR GUIDE' : 'SUPPORTING ARTICLE'} · ${seo.read} MIN READ · ${seo.words.toLocaleString('en-IN')} WORDS</div>
     <p class="updated">Updated <time datetime="${a.date}">${new Date(a.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</time></p>
-    ${CFG.show_cafe_notes ? `<div class="forcafe" data-guide="Hi, I'm ${esc(CFG.guide_name || 'Flurry')}! This green box is for the café: it says why this article exists and how it brings in customers. It can be switched off with one setting before the blog goes public."><b>WHY THIS ARTICLE HELPS THE CAFÉ</b>${esc(a.for_cafe)}</div>` : ''}</div></div>
+    ${CFG.show_cafe_notes ? `<div class="forcafe" data-guide="Hi, I'm ${esc(CFG.guide_name || 'Whisky')}! This green box is for the café: it says why this article exists and how it brings in customers. It can be switched off with one setting before the blog goes public."><b>WHY THIS ARTICLE HELPS THE CAFÉ</b>${esc(a.for_cafe)}</div>` : ''}</div></div>
   </div></div>
   <div class="wrap cols">
     <aside class="side"><button class="xbtn" id="xbtn" aria-expanded="false" data-guide="Curious why this page should show up in searches? Press SEO X-RAY: it shows the search result preview and all ${seo.checks.length} checks this page passes.">🔍 SEO X-RAY <b>${seo.score}/${seo.checks.length}</b></button>
@@ -173,11 +173,11 @@ function card(a, rel = '') {
 
 // ---------- index ----------
 const pillar = byId.pillar;
-const GN = esc(CFG.guide_name || 'Flurry');
+const GN = esc(CFG.guide_name || 'Whisky');
 const totalWords = reports.reduce((s, r) => s + r.seo.words, 0);
 const toolName = { 'cake-size': '🎂 Cake calculator', budget: '🎉 Budget planner', exam: '🌙 Exam planner' };
 const searches = articles.map(a => ({ q: a.primary, href: 'articles/' + a.slug + '.html', slug: a.slug, title: esc(a.meta_title), desc: esc(a.meta_description) }));
-const floats = [['cake', 93, 6], ['cupcake', 52, 4], ['cookie', 72, 5], ['heart', 95, 52], ['slice', 60, 90], ['coffee', 86, 88], ['shake', 2, 92]];
+const floats = [['cupcake', 93, 8], ['slice', 3, 88]];
 const indexBody = `
 <main>
 <section class="h2hero">
