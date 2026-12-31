@@ -111,7 +111,7 @@ ${FONTS}
 ${head}
 </head>
 <body>
-<div class="ribbon">Student project · SEO content concept for a dessert café in Manipal &amp; Udupi · prices checked ${CFG.prices_checked}</div>
+<div class="ribbon">${CFG.cafe && CFG.cafe.trim() ? `Student concept for ${esc(CFG.cafe.trim())} · not affiliated with or approved by the café` : 'Student project · SEO content concept for a dessert café in Manipal &amp; Udupi'} · prices checked ${CFG.prices_checked}</div>
 <header class="top"><div class="wrap"><a class="logo" href="${rel}index.html"><span class="spr" data-s="cake"></span>${esc(CFG.site_name)}</a><nav>${nav}</nav></div></header>
 ${body}
 <footer><div class="wrap"><p><b>${esc(CFG.site_name)}</b> · ${esc(CFG.tagline)}</p><p class="small">A Future Interns Prompt Engineering project (Task 3). Prices are from one local café's published menu (${CFG.prices_checked}) and may change. No reviews, rankings or statistics on this site are invented.</p></div></footer>
